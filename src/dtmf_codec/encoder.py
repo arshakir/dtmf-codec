@@ -37,7 +37,7 @@ def encode_message(text, Fs=8000, tfreq=0.3, tpause=0.1):
         t = np.arange(0, tfreq * Fs) / Fs
         rowtone = np.cos(2 * np.pi * t * freqlist[0])
         coltone = np.cos(2 * np.pi * t * freqlist[1])
-        extratone = np.cos(2 * np.pi * t * freqlist[2])
+        extratone = np.sin(2 * np.pi * t * freqlist[2])
 
         out = np.concatenate([out, rowtone + coltone + extratone,
                              np.zeros(int(tpause * Fs))])
