@@ -1,4 +1,5 @@
 import numpy as np
+import matplotlib.pyplot as plt
 
 Frow = [697, 770, 852, 941]
 Fcol = [1209, 1336, 1477, 1633]
@@ -39,7 +40,8 @@ def decode_single_signal(signal, Fs):
 
     rowidx = abs(freqs[0] - Frow).argmin()
     colidx = abs(freqs[1] - Fcol).argmin()
-    if S[k[2]] > 0.5 * min(S[k[0]], S[k[1]]):
+
+    if S[k[2]] > min(S[k[0]], S[k[1]]):
         extraidx = abs(freqs[2] - Fextra).argmin()
     else:
         extraidx = 0
@@ -49,15 +51,18 @@ def decode_single_signal(signal, Fs):
 
 def decode_message(signal, Fs):
 
+    l = round(0.02*Fs)
+    s2 = np.convolve(signal**2, np.ones(l)/l, mode='same')
+
     idx = -1
     end_idx = -1
     msg = ""
     for i in range(len(signal)):
         if idx == -1:
-            if signal[i] != 0:
+            if s2[i] > 0.5:
                 idx = i
         else:
-            if signal[i] == 0:
+            if s2[i] < 0.5:
                 end_idx = i
                 msg += decode_single_signal(signal[idx:end_idx], Fs)
                 idx = -1
