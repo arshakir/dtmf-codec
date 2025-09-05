@@ -5,5 +5,6 @@ from dtmf_codec.encoder import encode_message
 
 
 def test_encode_message_runs():
-    y = encode_message("h")
-    write('tone.wav', 160000, y.astype(np.float32))
+    Fs = 8000
+    y = encode_message("hello", Fs=Fs, tfreq=0.0)
+    write('tone.wav', Fs, y.astype(np.float32))

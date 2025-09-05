@@ -41,7 +41,7 @@ def decode_single_signal(signal, Fs):
     rowidx = abs(freqs[0] - Frow).argmin()
     colidx = abs(freqs[1] - Fcol).argmin()
 
-    if S[k[2]] > min(S[k[0]], S[k[1]]):
+    if S[k[2]] > 0.975 * min(S[k[0]], S[k[1]]):
         extraidx = abs(freqs[2] - Fextra).argmin()
     else:
         extraidx = 0
